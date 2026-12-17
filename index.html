@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eBiblio → Kobo: library loans on your Kobo, from your phone</title>
+<meta name="description" content="An unofficial Android app that borrows eBiblio Catalunya books and delivers them to a Kobo e-reader over Wi-Fi.">
+<style>
+:root{--g:#0d6e62;--g2:#14937f;--ink:#1d2421;--mut:#5b6662;--bg:#f6f8f7;--line:#dde4e1}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--g)}
+header{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:56px 20px 48px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(30px,6vw,46px);letter-spacing:-.5px}
+header p{margin:0 auto;max-width:640px;font-size:19px;opacity:.93}
+.cta{display:inline-block;margin:24px 6px 0;padding:12px 22px;border-radius:999px;background:#fff;color:var(--g);font-weight:600;text-decoration:none}
+.cta.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+main{max-width:860px;margin:0 auto;padding:8px 20px 60px}
+section{margin-top:44px}
+h2{font-size:26px;margin:0 0 12px}
+h3{margin:0 0 6px;font-size:18px}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:8px;padding:14px 18px;margin-top:28px;color:var(--mut);font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:6px 0 4px}
+.flow .step{flex:1 1 170px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.flow .step b{display:block;color:var(--g)}
+.flow .step span{font-size:15px;color:var(--mut)}
+ol.setup{padding-left:22px}ol.setup li{margin:8px 0}
+code{background:#e9efec;padding:1px 5px;border-radius:4px;font-size:.92em}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 2px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>eBiblio → Kobo</h1>
+  <p>Borrow books from <b>eBiblio Catalunya</b> on your phone or on the Kobo itself, and have them arrive on your Kobo e-reader over Wi-Fi, with no computer and no cables.</p>
+  <a class="cta" href="https://github.com/mmasdeu/kobo-ebiblio/releases">Download the Android app</a>
+  <a class="cta ghost" href="https://github.com/mmasdeu/kobo-ebiblio">Source code</a>
+</header>
+<main>
+  <div class="note">Unofficial personal project, not affiliated with eBiblio Catalunya, Odilo, Kobo, Adobe or ByteBooks. Books keep their DRM: the Kobo opens them with its own Adobe/ByteBooks authorization and returns them itself when the loan ends. The app is in English and Catalan.</div>
+
+  <section>
+    <h2>Why</h2>
+    <p>eBiblio lends e-books protected with Adobe DRM. Getting one onto a Kobo normally means downloading an <code>.acsm</code> file on a computer, opening it in Adobe Digital Editions and copying the book over USB, for every loan. This project does all of that on your phone, in the background.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="flow">
+      <div class="step"><b>1. Borrow</b><span>Search eBiblio in the phone app, or in the Kobo's browser, and tap Borrow.</span></div>
+      <div class="step"><b>2. Prepare</b><span>The app turns the loan ticket into the protected EPUB, using your ByteBooks ID.</span></div>
+      <div class="step"><b>3. Sync</b><span>On the Kobo, tap <i>eBiblio sync</i>. It finds the phone on the Wi-Fi or its hotspot and downloads new loans.</span></div>
+      <div class="step"><b>4. Read</b><span>The book opens in the Kobo's normal reader, and disappears when the loan ends.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it can do</h2>
+    <div class="grid">
+      <div class="card"><h3>Search and borrow</h3><p>Search by title, author, subject or publisher; filter by language, subject and availability; borrow, reserve, renew and return early.</p></div>
+      <div class="card"><h3>eBiblio on the Kobo</h3><p>An <i>eBiblio</i> item in the Kobo's menu opens the same pages in its browser, in a light, text-only version for e-ink.</p></div>
+      <div class="card"><h3>Your own PDFs</h3><p>Share a PDF or EPUB from any phone app to <i>eBiblio Kobo</i>, and it lands in <code>eBiblio/Documents</code> on the Kobo at the next sync.</p></div>
+      <div class="card"><h3>Read on the phone</h3><p>Loans open in eBiblio's online reader, full screen with tap zones; your PDFs open in a built-in viewer.</p></div>
+      <div class="card"><h3>Away from home</h3><p>Connect the Kobo to the phone's hotspot once; the sync tries it first, so it works anywhere.</p></div>
+      <div class="card"><h3>Two phones, one Kobo</h3><p>Pair a second phone with a pairing code, and the Kobo syncs with whichever phone it finds.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Setting it up</h2>
+    <ol class="setup">
+      <li><b>ByteBooks ID.</b> Create one at <a href="https://dtsbytebooks.com/register">dtsbytebooks.com</a>. If your Kobo already has an Adobe ID, use that email and choose to migrate it.</li>
+      <li><b>Install the app</b> from the <a href="https://github.com/mmasdeu/kobo-ebiblio/releases">Releases</a> page. In its Settings, enter your eBiblio user and sign in with your ByteBooks ID. Set its battery use to <i>Unrestricted</i>.</li>
+      <li><b>Kobo.</b> In Settings → Kobo, tap <i>Save setup ZIP</i> and unzip it onto the Kobo's drive (or use <i>Install on the Kobo</i> with a USB cable). This adds <a href="https://github.com/pgaskin/NickelMenu">NickelMenu</a> and the sync.</li>
+      <li><b>Eject</b> the Kobo. After it restarts, connect it to the same Wi-Fi as the phone and tap <i>eBiblio sync</i> in its menu.</li>
+    </ol>
+    <p>A Kobo with no Adobe/ByteBooks authorization needs a computer once (Adobe Digital Editions or Calibre's ACSM Input plugin). The full guide is in the <a href="https://github.com/mmasdeu/kobo-ebiblio#readme">README</a>.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Does it remove the DRM?</summary><p>No. The books stay Adobe-protected. The Kobo opens them because it is authorized with the same account, and it enforces the 21-day loan itself.</p></details>
+    <details><summary>Why does the Kobo need a loan token?</summary><p>Library loans open only if the Kobo's Adobe authorization holds the library's signed loan token, which Adobe Digital Editions normally adds. The sync adds it to the Kobo's authorization file, keeping a backup the first time.</p></details>
+    <details><summary>Does it work with a Kindle?</summary><p>No. Kindles can't open Adobe-protected EPUBs, and eBiblio offers no Kindle format.</p></details>
+    <details><summary>Does the phone need to be on?</summary><p>Only while the Kobo syncs: the phone serves the books, so it must be on the same Wi-Fi as the Kobo, or share its hotspot.</p></details>
+  </section>
+</main>
+<footer>GPL v3 · Uses code from the <a href="https://github.com/Leseratte10/acsm-calibre-plugin">ACSM Input plugin</a> and installs <a href="https://github.com/pgaskin/NickelMenu">NickelMenu</a>.</footer>
+</body>
+</html>

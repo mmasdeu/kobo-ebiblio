@@ -56,6 +56,14 @@ def import_account_zip(data, path):
     for name, content in found.items():
         with open(os.path.join(path, name), "wb") as f:
             f.write(content)
+    # Loan tokens kept by the app this came from (only plain file names, nothing else).
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        for n in z.namelist():
+            parts = n.split("/")
+            if len(parts) >= 2 and parts[-2] == LOAN_TOKENS and re.fullmatch(r"[\w.-]+\.xml", parts[-1]):
+                os.makedirs(os.path.join(path, LOAN_TOKENS), exist_ok=True)
+                with open(os.path.join(path, LOAN_TOKENS, parts[-1]), "wb") as f:
+                    f.write(z.read(n))
     activated, user, _ = account_info(path)
     if not activated:
         raise ValueError("That activation is incomplete.")

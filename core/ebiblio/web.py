@@ -972,7 +972,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     t("Uses one of the ByteBooks ID's device activations. If the Kobo already has an Adobe ID, "
                       "use a ByteBooks ID with the same email."),
                     t("email"), t("password"), t("Authorize this phone"), p,
-                    t("Or import the file made on a computer with <code>ebk phone-export</code>:"), t("Import")))
+                    t("Or import an authorization (ZIP) copied from another phone or made on a computer with <code>ebk phone-export</code>. It uses no new activation:"), t("Import")))
         # Options
         auto = hub.cfg.get("auto_download")
         body += ('<h2>%s</h2><div class="card"><form method="post" action="%sui/option">'

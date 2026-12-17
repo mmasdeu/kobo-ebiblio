@@ -165,8 +165,8 @@ CA = {
     "email": "correu electrònic",
     "password": "contrasenya",
     "Authorize this phone": "Autoritza aquest telèfon",
-    "Or import the file made on a computer with <code>ebk phone-export</code>:":
-        "O importa el fitxer fet en un ordinador amb <code>ebk phone-export</code>:",
+    "Or import an authorization (ZIP) copied from another phone or made on a computer with <code>ebk phone-export</code>. It uses no new activation:":
+        "O importa una autorització (ZIP) copiada d'un altre telèfon o feta en un ordinador amb <code>ebk phone-export</code>. No gasta cap activació nova:",
     "Import": "Importa",
     "Downloads": "Baixades",
     "Automatic download: ON": "Baixada automàtica: ACTIVADA",

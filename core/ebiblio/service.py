@@ -29,7 +29,9 @@ from .kobo import DEFAULT_PORT, manifest
 from .odilo import Odilo, OdiloError
 
 REFRESH_SECONDS = 15 * 60
-DEFAULT_UPDATE_URL = "https://mat.uab.cat/~masdeu/ebiblio-kobo.apk"
+# The newest APK built by GitHub Actions (.github/workflows/build.yml).
+DEFAULT_UPDATE_URL = "https://github.com/mmasdeu/kobo-ebiblio/releases/latest/download/ebiblio-kobo.apk"
+OLD_UPDATE_URLS = ("https://mat.uab.cat/~masdeu/ebiblio-kobo.apk",)
 UPDATE_CHECK_SECONDS = 24 * 3600
 DOC_KEEP_DAYS = 30
 
@@ -74,7 +76,8 @@ class Hub:
         self.cfg.setdefault("token", secrets.token_urlsafe(18))
         self.cfg.setdefault("port", DEFAULT_PORT)
         self.cfg.setdefault("auto_download", True)
-        self.cfg.setdefault("update_url", DEFAULT_UPDATE_URL)
+        if self.cfg.get("update_url") in OLD_UPDATE_URLS + (None, ""):
+            self.cfg["update_url"] = DEFAULT_UPDATE_URL
         self._save("config.json", self.cfg, private=True)
         self.state = self._load("state.json", {"loans": {}})
         self.odilo = Odilo(self.cfg.get("odilo_user"), self.cfg.get("odilo_password"))

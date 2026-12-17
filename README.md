@@ -47,10 +47,14 @@ it again:
 cd android && ./gradlew assembleDebug          # → app/build/outputs/apk/debug/app-debug.apk
 ```
 
-- The build uses the Android SDK in `~/Android/Sdk`, JDK 17 and Python 3.13 from `uv`.
+- A local build needs the Android SDK, JDK 17 and Python 3.13 (`-Pebk.buildPython=/path/to/python3.13`
+  if it is not on the PATH as `python3.13`).
 - The Python code in `core/ebiblio/` runs inside the app via Chaquopy. It is the same code that
   `python3 -m ebiblio.app` runs on a computer.
-- The APK is signed with this computer's debug key, so updates must be built here too.
+- Releases are built by GitHub Actions (`.github/workflows/build.yml`): pushing a tag like `v1.2`
+  builds the APK, signs it with the key kept in the repository's secrets (`EBK_KEYSTORE_B64`,
+  `EBK_KEYSTORE_PASSWORD`, `EBK_KEY_ALIAS`) and publishes it as a release. A local build without
+  that key is signed with the debug key; it is for testing and can't update a released install.
 
 ### One-time setup
 
@@ -119,11 +123,11 @@ Using it:
   or publication year. With an empty search box it lists what's new in eBiblio. Tap an author or
   a subject on a book's page to see more like it.
 - **Updating the app:** *Settings → App → Download and install* fetches the APK from the update
-  address (default `https://mat.uab.cat/~masdeu/ebiblio-kobo.apk`, changeable under *Update
+  address (default: the newest [release](https://github.com/mmasdeu/kobo-ebiblio/releases/latest), changeable under *Update
   address*) and hands it to Android, which asks you to confirm. The app checks that address once
   a day and says on the home page when a newer file is there. The first time, Android asks to
-  allow eBiblio to install apps. Updates install only if built on the same computer (same
-  signing key); after building, copy `ebiblio-kobo.apk` to that address.
+  allow eBiblio to install apps. Updates install only if signed with the same key, so use the
+  releases built by GitHub Actions.
 - The phone and the Kobo must be on the same Wi-Fi. Away from home, turn on the phone's hotspot
   and connect the Kobo to it once (it remembers it). The sync tries the hotspot first, so
   this is instant.

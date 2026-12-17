@@ -1,0 +1,67 @@
+# Builds the Android app. A tag like v1.2 also publishes it as a release, whose
+# ebiblio-kobo.apk is where the app looks for updates.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: "3.13"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0"
+
+      - name: Signing key
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_B64: ${{ secrets.EBK_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::The EBK_KEYSTORE_B64 secret is missing; see README (Building)."; exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ebk.jks"
+          echo "EBK_KEYSTORE=$RUNNER_TEMP/ebk.jks" >> "$GITHUB_ENV"
+
+      - name: Build
+        working-directory: android
+        env:
+          EBK_KEYSTORE_PASSWORD: ${{ secrets.EBK_KEYSTORE_PASSWORD }}
+          EBK_KEY_ALIAS: ${{ secrets.EBK_KEY_ALIAS }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease -Pebk.buildPython="${{ steps.py.outputs.python-path }}"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/ebiblio-kobo.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ebiblio-kobo
+          path: ebiblio-kobo.apk
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ebiblio-kobo.apk --title "eBiblio Kobo $GITHUB_REF_NAME" \
+            --notes "Built by GitHub Actions from $GITHUB_SHA. Install it, then follow the setup in the README."

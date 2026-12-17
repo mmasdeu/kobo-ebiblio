@@ -1,0 +1,4 @@
+#!/bin/sh
+# eBiblio -> Kobo. Runs ebiblio_kobo.py with Calibre's Python (system python3, not a conda env).
+HERE=$(dirname "$(readlink -f "$0")")
+PATH=/usr/bin:$PATH exec /usr/bin/python3 /usr/bin/calibre-debug -e "$HERE/ebiblio_kobo.py" -- "$@"

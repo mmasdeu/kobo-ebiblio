@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">eBiblio Kobo</string>
+    <string name="channel_name">Kobo server</string>
+    <string name="service_text">Ready for your Kobo: open eBiblio on it and sync</string>
+    <string name="tagline">Your library, on your Kobo</string>
+</resources>

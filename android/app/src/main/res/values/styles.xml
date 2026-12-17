@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Green from the first frame (the start-up cover is green too), white pages after. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand</item>
+        <item name="android:statusBarColor">@color/brand</item>
+    </style>
+    <color name="brand">#FF0D6E62</color>
+</resources>

@@ -1,0 +1,12 @@
+[Unit]
+Description=eBiblio -> Kobo: fulfil library .acsm downloads and sync them to the Kobo
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/Claude/kobo/ebk watch
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

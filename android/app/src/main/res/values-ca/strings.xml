@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">eBiblio Kobo</string>
+    <string name="channel_name">Servidor per al Kobo</string>
+    <string name="service_text">A punt per al teu Kobo: obre-hi eBiblio i sincronitza</string>
+    <string name="tagline">La teva biblioteca, al teu Kobo</string>
+</resources>

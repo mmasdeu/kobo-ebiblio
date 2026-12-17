@@ -1,0 +1,10 @@
+<!-- The book, white on the green background (the same as the start-up cover). Scaled up a
+     little around its centre; it stays inside the 66 dp safe zone of adaptive icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="30" android:translateY="30"
+        android:pivotX="24" android:pivotY="24" android:scaleX="1.18" android:scaleY="1.18">
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M36,4H12C9.8,4 8,5.8 8,8v32c0,2.2 1.8,4 4,4h24c2.2,0 4,-1.8 4,-4V8C40,5.8 38.2,4 36,4zM18,8h4v10l-2,-1.5L18,18V8zM36,40H12V8h2v18l6,-4.5L26,26V8h10V40z" />
+    </group>
+</vector>
